@@ -1,6 +1,5 @@
 Serverless Web Application on AWS (React + S3 + API Gateway + Lambda + DynamoDB + CloudFront)
 
-Based on the tutorial video at https://youtu.be/pK52mfm69i0?si=Y6fDUS0gyLAw9eY_
 
 This repository contains a full-stack serverless web application:
 
@@ -115,9 +114,6 @@ Build and deploy again if you changed the backend URL
 
 Test via the CloudFront or S3 website URL
 
-🖼 Screenshots
-
-(Add here screenshots of UI, AWS console setup, architecture diagram)
 
 📝 Folder Structure (example)
 /frontend
