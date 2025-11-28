@@ -1,172 +1,73 @@
-Serverless Web Application on AWS (React + S3 + API Gateway + Lambda + DynamoDB + CloudFront)
+Serverless Student Web App on AWS (HTML + JS + S3 + API Gateway + Lambda + DynamoDB + CloudFront)
+This repository contains a small full‑stack serverless web application for managing student records.
 
+Frontend: Static website built with HTML, CSS, and vanilla JavaScript (index.html, scripts.js).
 
-This repository contains a full-stack serverless web application:
+Backend: AWS services — S3 for static hosting, API Gateway + Lambda (Python) for the API, DynamoDB for data storage, and optional CloudFront for CDN.
 
-Frontend: React single-page application (SPA)
+Project Overview
+The app provides a simple UI to insert new students and fetch the list of students from a DynamoDB table.
+Static files are hosted on S3, while all dynamic operations (create/read students) are handled by Lambda functions behind API Gateway.
 
-Backend: AWS services — S3 for hosting, API Gateway + Lambda for backend API, DynamoDB for data storage, CloudFront for CDN.
+Architecture
+S3: Hosts index.html, scripts.js, and other static assets as a static website.
 
-🎯 Project Overview
+CloudFront (optional): Serves the S3 website globally over HTTPS.
 
-The goal is to build a modern web application using AWS’s serverless stack. The deployment includes:
+API Gateway: Exposes REST endpoints like /students (GET) and /students (POST).
 
-Hosting static frontend via Amazon S3
+AWS Lambda:
 
-Exposing backend REST endpoints via AWS API Gateway
+getStudents.py – returns all students from DynamoDB.
 
-Business logic executed via AWS Lambda
+insertStudentData.py – inserts a new student record into DynamoDB.
 
-Persistent storage with Amazon DynamoDB
+DynamoDB: Stores student data in a table (for example, Students).
 
-Global delivery using Amazon CloudFront
+Features
+Static frontend with HTML and vanilla JavaScript (no React).
 
-By following the referenced tutorial, you’ll have a fully functional, highly-scalable, cost-efficient web app without managing servers.
+Serverless backend with API Gateway + Lambda (Python).
 
-🏗 Architecture
-React App → Build → S3 Bucket (Static Hosting)
-                ↓
-      CloudFront Distribution → Edge Delivery
-                ↓
-     API Gateway → Lambda Functions → DynamoDB
+DynamoDB table for persistent storage of student records.
 
-✅ Features
+No server management; fully managed AWS services.
 
-React frontend served statically and globally distributed
+Easy to extend with more Lambda functions and API routes.
 
-Secure, scalable backend endpoints
+Tech Stack
+Frontend: HTML, CSS, JavaScript (scripts.js).
 
-Serverless functions handle business logic
+Backend: AWS API Gateway, AWS Lambda (Python: getStudents.py, insertStudentData.py).
 
-No server maintenance required
+Database: Amazon DynamoDB.
 
-Easy to extend (add more Lambda endpoints, tables)
+Hosting/CDN: Amazon S3 (static website hosting) + optional Amazon CloudFront.
 
-Custom domain + HTTPS support via CloudFront (optional)
+Infrastructure: AWS serverless services.
 
-🔧 Tech Stack
+Setup & Deployment (High Level)
+Frontend
 
-Frontend: React.js
+Edit index.html and scripts.js as needed.
 
-Backend: AWS API Gateway, AWS Lambda
+Upload index.html, scripts.js, and any assets to an S3 bucket with static website hosting enabled (index document: index.html, error document: index.html).
 
-Database: DynamoDB
+Backend
 
-Hosting/CDN: S3 + CloudFront
+Create a DynamoDB table for students.
 
-Infrastructure: AWS Serverless
+Create two Lambda functions using getStudents.py and insertStudentData.py.
 
-🛠 Setup & Deployment
-1. Frontend (React)
-# In frontend folder
-npm install
-npm run build
+Create API Gateway methods and integrate them with the Lambdas.
 
+Enable CORS on the API methods and deploy the API.
 
-Upload the contents of the build/ folder to your S3 bucket.
+Connect Frontend and Backend
 
-2. S3 Static Website Hosting
+In scripts.js, set the API base URL to the deployed API Gateway endpoint.
 
-Create an S3 bucket
+Re‑upload updated scripts.js to S3 and test the app via the S3 website URL or CloudFront distribution.
 
-Enable Static website hosting
-
-Index document: index.html
-
-Error document: index.html (supports SPA routing)
-
-Set bucket policy to allow public -read access:
-
-{
-  "Version": "2012-10-17",
-  "Statement": [{
-    "Sid": "PublicReadGetObject",
-    "Effect": "Allow",
-    "Principal": "*",
-    "Action": "s3:GetObject",
-    "Resource": "arn:aws:s3:::YOUR-BUCKET-NAME/*"
-  }]
-}
-
-3. CloudFront Distribution (optional but recommended)
-
-Create a CloudFront distribution pointing to your S3 bucket (or origin)
-
-Use HTTPS and enable caching for faster global delivery
-
-4. Backend: API Gateway + Lambda + DynamoDB
-
-Create DynamoDB table(s) to store your data
-
-Author your Lambda functions (Node.js, Python, or other)
-
-Create API Gateway endpoints (methods) integrated with Lambda
-
-Deploy the API (stage: prod or dev)
-
-Update your React app’s config to call the API endpoints
-
-5. Connect Frontend and Backend
-
-In your React app, set the API base URL (from API Gateway)
-
-Build and deploy again if you changed the backend URL
-
-Test via the CloudFront or S3 website URL
-
-
-📝 Folder Structure (example)
-/frontend
-  /public
-  /src
-  package.json
-  ...
-/backend
-  /lambdas
-    getItems.js
-    createItem.js
-  /infrastructure
-    template.yaml  # (if using AWS SAM or CloudFormation)
-README.md
-
-⚠️ Notes & Tips
-
-Ensure your S3 bucket’s region matches or is configured correctly with CloudFront.
-
-Make sure all API endpoints support CORS if frontend and backend are on different domains.
-
-Use environment variables in React build to switch between dev/prod API URLs.
-
-Monitor costs (Lambda invocations, DynamoDB read/write units, CloudFront data transfer) when scaling.
-
-Secure your backend endpoints if needed (e.g., via API keys, AWS IAM, Cognito).
-
-📈 What You’ll Learn
-
-How to build and deploy a serverless architecture on AWS
-
-How to host a React SPA on S3 + CloudFront
-
-How to integrate React frontend with AWS API Gateway + Lambda
-
-Data storage with DynamoDB
-
-Best practices for modern, scalable static web applications
-
-🔗 Useful Links
-
-Video Tutorial: Deploying Serverless Web Application on AWS: S3, API Gateway, Lambda, DynamoDB, and CloudFront
-
-AWS S3 Static Website Hosting Documentation
-
-AWS Lambda Getting Started
-
-API Gateway Documentation
-
-DynamoDB Developer Guide
-
-🎉 Conclusion
-
-By following this project and the tutorial, you’ll have a robust, fully-serverless web application ready for production use. It’s an excellent portfolio piece — especially for a B.Tech student aiming for roles involving web/cloud technologies.
-
-Author : mehulogale
+Author
+Author: mehulogale
